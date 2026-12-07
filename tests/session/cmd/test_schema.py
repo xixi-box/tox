@@ -269,3 +269,15 @@ def test_schema_tombi_lint_replace_forms(
     lint_workspace: LintWorkspace, replace_form_content: dict[str, str], replace_form: str
 ) -> None:
     lint_workspace("tox.toml", replace_form_content[replace_form])
+
+
+def test_schema_tombi_lint_runner_replace_if(lint_workspace: LintWorkspace) -> None:
+    # ``runner`` takes a string or a replacement table, so a conditional runner must lint like the plain form
+    # (tox-dev/tox#4573)
+    lint_workspace(
+        "tox.toml",
+        dedent("""\
+            [env_run_base]
+            runner = { replace = "if", condition = "factor.pre", then = "uv-venv-runner", else = "uv-venv-lock-runner" }
+        """),
+    )

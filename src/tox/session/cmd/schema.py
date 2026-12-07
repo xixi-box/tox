@@ -326,9 +326,11 @@ def _process_type(of_type: typing.Any) -> dict[str, typing.Any]:  # ruff:ignore[
                 {"type": "array", "items": {"$ref": "#/definitions/subs"}},
             ]
         }
+    if of_type is str:
+        # a string key also accepts a replacement table, which the loader resolves before converting to ``str``
+        return {"$ref": "#/definitions/subs"}
     if of_type in {
         Path,
-        str,
         packaging.version.Version,
         packaging.requirements.Requirement,
         tox.tox_env.python.pip.req_file.PythonConstraints,
